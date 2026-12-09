@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struk Digital | Chel's Roastery & Coffee Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Semantic Header -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">&#10084; Chel's<span>.Lab</span></a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="menu.html">Menu & Racik</a></li>
+          <li><a href="orders.html" class="active">Struk & Riwayat</a></li>
+          <li><a href="barista.html" class="badge-barista">Staff Portal</a></li>
+        </ul>
+      </nav>
+      <a href="menu.html" class="btn-cart-nav">
+        Keranjang (<span id="nav-cart-count">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main class="page-section">
+    <div class="container" style="max-width: 820px;">
+      <div class="section-header">
+        <h2>Struk Digital Transaksi</h2>
+        <p>Tunjukkan kode antrean pada struk saat mengambil pesanan, beri rating pada racikanmu, atau pesan ulang dalam satu klik.</p>
+      </div>
+
+      <div class="no-print" style="max-width: 520px; margin: 0 auto 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <a href="menu.html" class="btn-primary btn-sm">+ Buat Pesanan Baru</a>
+        <button type="button" id="btn-clear-history" class="btn-outline btn-sm">Hapus Riwayat</button>
+      </div>
+
+      <!-- Area Render 1 Struk Utama + Pemilih Riwayat Transaksi (app.js) -->
+      <div id="orders-history-list">
+        <!-- Di-render otomatis oleh app.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>&#10084; Chel's Roastery & Coffee Lab</h3>
+        <p>Ladies-Only Coffee Lounge &bull; Jl. Veteran No. 18, Cipare, Kota Serang, Banten (09.00 – 22.00 WIB)</p>
+      </div>
+      <p class="copyright">&copy; 2026 Chel's Roastery & Coffee Lab — Chelsa Jo Agatha</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/jquery-main.js"></script>
+</body>
+</html>

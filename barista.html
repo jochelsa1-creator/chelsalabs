@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barista & Owner Portal | Chel's Roastery & Coffee Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Semantic Header -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">&#10084; Chel's<span>.Lab</span></a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="menu.html">Menu & Racik</a></li>
+          <li><a href="orders.html">Struk & Riwayat</a></li>
+          <li><a href="barista.html" class="active badge-barista">Staff Portal</a></li>
+        </ul>
+      </nav>
+      <a href="menu.html" class="btn-cart-nav">
+        Keranjang (<span id="nav-cart-count">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main class="page-section">
+    <div class="container">
+
+      <!-- ================= 1. GERBANG LOGIN STAF / BARISTA ================= -->
+      <section id="barista-login-gate" style="max-width: 440px; margin: 24px auto;">
+        <div class="matcher-card">
+          <div style="text-align: center; margin-bottom: 22px;">
+            <span class="tagline">RESTRICTED AREA</span>
+            <h2 style="font-size: 1.85rem; margin-bottom: 6px;">Staff & Barista Login</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Masuk untuk mengelola antrean pesanan dan katalog menu Chel's Roastery & Coffee Lab.</p>
+          </div>
+
+          <form id="staff-login-form" novalidate>
+            <div class="form-group">
+              <label for="login-username">Username Staf</label>
+              <input type="text" id="login-username" placeholder="Masukkan username staf" autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+              <label for="login-pin">PIN Akses</label>
+              <input type="password" id="login-pin" placeholder="••••" maxlength="6" required>
+            </div>
+
+            <p id="login-error" class="error-msg" style="margin-bottom: 12px; text-align: center;">
+              Akses ditolak. Username atau PIN yang Anda masukkan salah.
+            </p>
+
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">
+              Masuk ke Dashboard
+            </button>
+          </form>
+
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border-soft); text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+            Khusus Staf &amp; Barista Internal Chel's Roastery &amp; Coffee Lab
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. DASHBOARD BARISTA & CRUD MENU ================= -->
+      <div id="barista-dashboard-content" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
+          <div>
+            <span class="menu-badge">HEAD BARISTA & OWNER PORTAL</span>
+            <h2 style="font-size: 2.1rem;">Dashboard Operasional & Katalog</h2>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="btn-toggle-crud" class="btn-primary btn-sm">Kelola Menu (CRUD)</button>
+            <button type="button" id="btn-staff-logout" class="btn-outline btn-sm">Logout</button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik Penjualan -->
+        <section class="stats-grid" aria-label="Statistik Penjualan">
+          <div class="stat-card">
+            <h3>Total Pesanan Masuk</h3>
+            <div class="stat-value" id="stat-total-orders">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Sedang Diseduh Barista</h3>
+            <div class="stat-value" id="stat-active-orders" style="color: var(--warning);">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Total Omzet Tercatat</h3>
+            <div class="stat-value" id="stat-total-revenue" style="color: var(--success);">Rp0</div>
+          </div>
+        </section>
+
+        <!-- Panel Manajemen Katalog Menu (CRUD: Create, Read, Update, Delete) -->
+        <section id="crud-management-wrapper" style="display: none; margin-bottom: 44px; padding: 28px; background: #fff; border: 1.5px solid var(--pink-pastel); border-radius: 24px; box-shadow: var(--shadow-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+            <div>
+              <span class="menu-badge">MASTER DATA MENU</span>
+              <h3 style="font-size: 1.5rem;">Manajemen Katalog Menu (CRUD)</h3>
+            </div>
+            <button type="button" id="btn-reset-default-menu" class="btn-outline btn-sm">Reset Menu Awal</button>
+          </div>
+
+          <div class="order-layout">
+            <!-- Form Tambah / Edit Menu -->
+            <div id="crud-form-card" style="background: var(--bg-main); padding: 22px; border-radius: 18px; border: 1px solid var(--border-soft);">
+              <h4 id="crud-form-title" style="margin-bottom: 14px; font-size: 1.15rem;">Tambah Menu Baru</h4>
+              <form id="crud-menu-form" novalidate>
+                <input type="hidden" id="crud-edit-index" value="">
+
+                <div class="form-group">
+                  <label for="crud-name">Nama Menu *</label>
+                  <input type="text" id="crud-name" placeholder="Contoh: Pink Sakura Frappe" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                  <div class="form-group">
+                    <label for="crud-category">Kategori *</label>
+                    <select id="crud-category">
+                      <option value="coffee">Coffee</option>
+                      <option value="non-coffee">Non-Coffee</option>
+                      <option value="pastry">Pastry</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="crud-price">Harga (Rp) *</label>
+                    <input type="number" id="crud-price" placeholder="32000" min="1000" required>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                  <div class="form-group">
+                    <label for="crud-caffeine">Level Kafein</label>
+                    <select id="crud-caffeine">
+                      <option value="high">High Caffeine</option>
+                      <option value="medium">Medium Caffeine</option>
+                      <option value="low">Low Caffeine</option>
+                      <option value="none">None (Pastry)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="crud-taste">Profil Rasa</label>
+                    <select id="crud-taste">
+                      <option value="sweet">Sweet / Floral</option>
+                      <option value="bitter">Bitter / Bold</option>
+                      <option value="fresh">Fresh / Fruity</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="crud-image">URL Gambar Menu (Opsional)</label>
+                  <input type="url" id="crud-image" placeholder="https://images.unsplash.com/...">
+                </div>
+
+                <div class="form-group">
+                  <label for="crud-desc">Deskripsi Singkat *</label>
+                  <input type="text" id="crud-desc" placeholder="Deskripsi rasa dan komposisi menu..." required>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                  <button type="submit" id="btn-crud-submit" class="btn-primary btn-sm">+ Tambah ke Katalog</button>
+                  <button type="button" id="btn-crud-cancel" class="btn-outline btn-sm" style="display: none;">Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Daftar Menu Aktif (Read, Edit, Delete) -->
+            <div>
+              <div style="margin-bottom: 14px;">
+                <input type="text" id="crud-search-input" class="search-input" style="width: 100%;" placeholder="Cari menu untuk diedit atau dihapus...">
+              </div>
+              <div id="crud-menu-list" style="max-height: 460px; overflow-y: auto; padding-right: 4px;">
+                <!-- Di-render otomatis oleh app.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Papan Antrean Pesanan Pelanggan -->
+        <section aria-label="Daftar Antrean Seduhan">
+          <h3 style="margin-bottom: 16px;">Antrean Pesanan Pelanggan</h3>
+          <div id="barista-queue-list">
+            <!-- Di-render otomatis oleh app.js -->
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>&#10084; Chel's Roastery & Coffee Lab</h3>
+        <p>Ladies-Only Coffee Lounge &bull; Jl. Veteran No. 18, Cipare, Kota Serang, Banten (09.00 – 22.00 WIB)</p>
+      </div>
+      <p class="copyright">&copy; 2026 Chel's Roastery & Coffee Lab — Chelsa Jo Agatha</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/jquery-main.js"></script>
+</body>
+</html>

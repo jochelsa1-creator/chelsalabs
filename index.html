@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chel's Roastery & Coffee Lab | Ladies-Only Coffee Lounge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Semantic Header & Navigasi -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">&#10084; Chel's<span>.Lab</span></a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="menu.html">Menu & Racik</a></li>
+          <li><a href="orders.html">Struk & Riwayat</a></li>
+          <li><a href="barista.html" class="badge-barista">Antrean Bar</a></li>
+        </ul>
+      </nav>
+      <a href="menu.html" class="btn-cart-nav">
+        Keranjang (<span id="nav-cart-count">0</span>)
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="tagline">LADIES-ONLY COFFEE LOUNGE</span>
+          <h1>Tempat Ngopi Nyaman, Cantik & Privat Khusus Wanita.</h1>
+          <p>
+            Selamat datang di <strong>Chel's Roastery & Coffee Lab</strong>. Ruang ngopi bernuansa lembut yang bebas asap rokok, lengkap dengan racikan kopi ramah lambung, <em>oat milk series</em>, dan sudut foto estetik buat nemenin nugas atau santai bareng teman.
+          </p>
+          <div class="hero-actions">
+            <a href="menu.html" class="btn-primary">Pilih & Racik Menu</a>
+            <button type="button" id="btn-scroll-matcher" class="btn-outline">Coba Mood Matcher</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=750&q=80" alt="Suasana Estetik Chel's Roastery & Coffee Lab">
+        </div>
+      </div>
+
+      <!-- Keunggulan Khusus Pelanggan Wanita -->
+      <div class="container ladies-perks">
+        <div class="perk-pill">
+          <span class="perk-dot"></span>
+          <div>
+            <strong>100% Ruang Khusus Wanita</strong>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Suasana aman, tenang, dan nyaman untuk bekerja, skripsian, atau me-time.</p>
+          </div>
+        </div>
+        <div class="perk-pill">
+          <span class="perk-dot"></span>
+          <div>
+            <strong>Vanity Mirror & Photo Spot</strong>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Tersedia meja rias estetik dan pencahayaan lembut di setiap sudut ruangan.</p>
+          </div>
+        </div>
+        <div class="perk-pill">
+          <span class="perk-dot"></span>
+          <div>
+            <strong>Custom Oat & Low-Calorie</strong>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Bebas pilih Oat Milk, takaran gula, hingga minuman infusi kelopak mawar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fitur Interaktif 1: Ladies Coffee Mood Matcher -->
+    <section id="taste-matcher" class="matcher-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Ladies Coffee Mood Matcher</h2>
+          <p>Pilih kebutuhan energi dan karakter rasa yang kamu inginkan, sistem akan mencarikan pasangan minuman dan pastry yang sesuai.</p>
+        </div>
+
+        <div class="matcher-card">
+          <div class="matcher-controls">
+            <div class="form-group">
+              <label for="pref-caffeine">1. Tingkat kafein yang dibutuhkan hari ini?</label>
+              <select id="pref-caffeine">
+                <option value="high">Fokus penuh nugas / kerja (High Caffeine)</option>
+                <option value="medium">Santai ngobrol bareng teman (Medium Caffeine)</option>
+                <option value="low">Ringan & bebas kafein (Low / Non-Coffee)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pref-taste">2. Karakter rasa yang diinginkan?</label>
+              <select id="pref-taste">
+                <option value="sweet">Manis, Floral & Creamy</option>
+                <option value="bitter">Klasik, Bold & Tidak Terlalu Manis</option>
+                <option value="fresh">Segar, Fruity & Ringan</option>
+              </select>
+            </div>
+            <button type="button" id="btn-find-match" class="btn-primary">Cari Rekomendasi</button>
+          </div>
+
+          <!-- Hasil Rekomendasi Muncul Dinamis via jQuery -->
+          <div id="matcher-result" class="matcher-result" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight Menu Favorit -->
+    <section class="popular-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Most Loved by Our Ladies</h2>
+          <p>Empat menu andalan yang paling sering dipesan di Chel's Roastery & Coffee Lab.</p>
+        </div>
+        <div id="popular-menu-grid" class="menu-grid">
+          <!-- Di-render otomatis oleh JavaScript -->
+        </div>
+        <div style="text-align: center; margin-top: 32px;">
+          <a href="menu.html" class="btn-outline">Lihat Semua 15 Menu Lengkap</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Promo Spesial -->
+    <section style="padding-bottom: 64px;">
+      <div class="container">
+        <div class="matcher-card" style="background: linear-gradient(135deg, #FCE7F3, #FFF7F9); border-color: var(--pink-pastel); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+          <div>
+            <span class="tagline" style="background: #fff; margin-bottom: 10px;">PROMO MAHASISWI & LADIES DAY</span>
+            <h3 style="font-size: 1.45rem; margin-bottom: 6px;">Gunakan Kode <span style="color: var(--pink-accent);">LADIESDAY</span> atau <span style="color: var(--pink-accent);">UNPAMGIRLS</span></h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Dapatkan potongan harga langsung saat checkout dan gratis <strong>1x Mini Croissant</strong> untuk transaksi minimal Rp80.000.</p>
+          </div>
+          <a href="menu.html" class="btn-primary">Pesan Sekarang</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>&#10084; Chel's Roastery & Coffee Lab</h3>
+        <p>Ladies-Only Coffee Lounge &bull; Jl. Veteran No. 18, Cipare, Kota Serang, Banten (09.00 – 22.00 WIB)</p>
+      </div>
+      <p class="copyright">&copy; 2026 Chel's Roastery & Coffee Lab — Chelsa Jo Agatha</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/jquery-main.js"></script>
+</body>
+</html>
