@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu & Custom Drink Lab | Chel's Roastery & Coffee Lab</title>
+  <title>Beranda | Chel's Roastery & Coffee Lab</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -16,199 +16,93 @@
       <a href="index.html" class="brand-logo">&#10084; Chel's<span>.Lab</span></a>
       <nav aria-label="Navigasi Utama">
         <ul class="nav-links">
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="menu.html" class="active">Menu & Racik</a></li>
-          <li><a href="orders.html">Struk & Riwayat</a></li>
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="menu.html">Menu &amp; Racik</a></li>
+          <li><a href="orders.html">Struk &amp; Riwayat</a></li>
           <li><a href="barista.html" class="badge-barista">Staff Portal</a></li>
         </ul>
       </nav>
-      <a href="#checkout-section" class="btn-cart-nav">
+      <a href="menu.html#checkout-section" class="btn-cart-nav">
         Keranjang (<span id="nav-cart-count">0</span>)
       </a>
     </div>
   </header>
 
-  <main class="page-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Katalog & Custom Drink Lab</h2>
-        <p>Pilih menu favoritmu, sesuaikan takaran racikan pada gelas, lalu pilih spot meja nyamanmu.</p>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-pill">&#10084; LADIES-ONLY COFFEE LOUNGE &bull; KOTA SERANG</span>
+          <h1>Ruang Ngopi Lembut, Nyaman &amp; Estetik Khusus Wanita</h1>
+          <p>
+            Nikmati racikan kopi spesialti, teh bunga, dan artisan pastry dalam suasana tenang, aman, bebas asap rokok, serta dilengkapi fasilitas ruang diskusi dan spot foto estetik.
+          </p>
+          <div class="hero-actions" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px;">
+            <a href="menu.html" class="btn-primary">Mulai Racik Kopi</a>
+            <a href="orders.html" class="btn-outline">Cek Struk Pesanan</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="receipt-card" style="padding: 18px; text-align: center;">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" alt="Chel's Signature Rose Latte" style="width: 100%; height: 320px; object-fit: cover; border-radius: 16px; margin-bottom: 14px;">
+            <span class="menu-badge">SIGNATURE DRINK</span>
+            <h3 style="margin: 6px 0 4px;">Chel's Signature Rose Latte</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">House-blend espresso lembut dengan sirup mawar alami &amp; kelopak mawar kering.</p>
+            <a href="menu.html" class="btn-primary btn-sm">Pesan Sekarang &bull; Rp32.000</a>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="order-layout">
-        <!-- Kolom Kiri: Filter Kategori, Live Search & Daftar Menu -->
-        <section aria-label="Daftar Menu">
-          <div class="filter-toolbar">
-            <div class="filter-tabs">
-              <button type="button" class="filter-btn active" data-category="all">Semua</button>
-              <button type="button" class="filter-btn" data-category="coffee">Specialty Coffee</button>
-              <button type="button" class="filter-btn" data-category="non-coffee">Non-Coffee & Tea</button>
-              <button type="button" class="filter-btn" data-category="pastry">Artisan Pastry</button>
-            </div>
-            <input type="text" id="search-menu" class="search-input" placeholder="Cari kopi atau pastry...">
-          </div>
+    <!-- Keunggulan Lounge -->
+    <section class="page-section" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Kenapa Memilih Chel's Coffee Lab?</h2>
+          <p>Dirancang khusus untuk kenyamanan mahasiswi, pekerja kreatif, dan komunitas wanita.</p>
+        </div>
 
-          <div id="catalog-menu-grid" class="menu-grid">
-            <!-- Di-render otomatis via JavaScript -->
-          </div>
-        </section>
+        <div class="menu-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <article class="receipt-card">
+            <span class="menu-badge">01 &bull; SAFE SPACE</span>
+            <h3 style="margin: 8px 0;">100% Ladies-Only &amp; Bebas Asap</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Area indoor dan teras bebas asap rokok dengan privasi terjaga untuk nugas maupun me-time.</p>
+          </article>
 
-        <!-- Kolom Kanan: Keranjang Belanja & Form Checkout -->
-        <aside id="checkout-section" class="cart-panel" aria-label="Keranjang Belanja">
-          <h3>Ringkasan Pesanan</h3>
+          <article class="receipt-card">
+            <span class="menu-badge">02 &bull; CUSTOM LAB</span>
+            <h3 style="margin: 8px 0;">Racik Minuman Sesuai Selera</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Atur sendiri suhu, ukuran cup, pilihan fresh/oat milk, hingga kadar gula dengan kalkulasi harga langsung.</p>
+          </article>
 
-          <!-- Loyalty Progress Bar (Animasi jQuery) -->
-          <div class="promo-progress-box">
-            <span id="reward-text">Belanja minimal <strong>Rp80.000</strong> untuk bonus <strong>Free Mini Croissant</strong>.</span>
-            <div class="progress-track">
-              <div id="reward-progress-bar" class="progress-fill"></div>
-            </div>
-          </div>
-
-          <!-- Daftar Item Keranjang -->
-          <div id="cart-items-container" class="cart-items-list">
-            <p style="padding: 18px 0; color: var(--text-muted); text-align: center;">Keranjang masih kosong. Silakan pilih menu.</p>
-          </div>
-
-          <!-- Input Kode Promo -->
-          <div class="promo-input-group">
-            <input type="text" id="promo-code-input" placeholder="Kode promo (LADIESDAY)">
-            <button type="button" id="btn-apply-promo" class="btn-outline btn-sm">Pakai</button>
-          </div>
-          <p id="promo-feedback" style="font-size: 0.8rem; margin-bottom: 12px;"></p>
-
-          <!-- Rincian Perhitungan Harga -->
-          <div class="summary-details">
-            <div class="summary-row">
-              <span>Subtotal</span>
-              <span id="summary-subtotal">Rp0</span>
-            </div>
-            <div class="summary-row">
-              <span>Diskon Promo</span>
-              <span id="summary-discount" style="color: var(--success);">-Rp0</span>
-            </div>
-            <div class="summary-row">
-              <span>PPN (10%)</span>
-              <span id="summary-tax">Rp0</span>
-            </div>
-            <div class="summary-total">
-              <span>Total Bayar</span>
-              <span id="summary-total">Rp0</span>
-            </div>
-          </div>
-
-          <!-- Form Pemesanan dengan Validasi -->
-          <form id="checkout-form" style="margin-top: 20px;" novalidate>
-            <div class="form-group">
-              <label for="customer-name">Nama Pemesan *</label>
-              <input type="text" id="customer-name" placeholder="Contoh: Chelsa Jo">
-              <span class="error-msg" id="err-name">Nama pemesan wajib diisi (minimal 3 karakter).</span>
-            </div>
-
-            <div class="form-group">
-              <label for="order-type">Tipe Layanan *</label>
-              <select id="order-type">
-                <option value="">-- Pilih Tipe Layanan --</option>
-                <option value="Dine-In">Dine-In (Duduk di Lounge)</option>
-                <option value="Takeaway">Takeaway (Bawa Pulang)</option>
-              </select>
-              <span class="error-msg" id="err-type">Silakan pilih tipe layanan terlebih dahulu.</span>
-            </div>
-
-            <!-- Denah Pilihan Spot Meja Interaktif -->
-            <div class="form-group" id="table-number-group">
-              <label>Pilih Spot Tempat Duduk (Dine-In) *</label>
-              <input type="hidden" id="table-number" value="">
-              <div id="seat-map-grid" class="seat-grid">
-                <!-- Di-render otomatis oleh app.js -->
-              </div>
-              <span class="error-msg" id="err-table">Silakan klik salah satu spot tempat duduk yang tersedia.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="payment-method">Metode Pembayaran *</label>
-              <select id="payment-method">
-                <option value="">-- Pilih Metode Pembayaran --</option>
-                <option value="QRIS">QRIS (GoPay / OVO / DANA / ShopeePay)</option>
-                <option value="Debit / Kartu Kredit">Debit / Kartu Kredit</option>
-                <option value="Tunai di Kasir">Tunai di Kasir</option>
-              </select>
-              <span class="error-msg" id="err-payment">Pilih metode pembayaran yang valid.</span>
-            </div>
-
-            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 8px;">
-              Konfirmasi & Buat Pesanan
-            </button>
-          </form>
-        </aside>
+          <article class="receipt-card">
+            <span class="menu-badge">03 &bull; SEAT BOOKING</span>
+            <h3 style="margin: 8px 0;">Reservasi Spot Meja Interaktif</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Pilih meja favoritmu mulai dari Rose Window, Vanity Sofa, hingga Study Corner langsung saat checkout.</p>
+          </article>
+        </div>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <!-- Modal Custom Drink Builder dengan Visual Live Cup -->
-  <div id="custom-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-drink-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <span class="menu-badge">CUSTOM DRINK LAB</span>
-          <h3 id="modal-drink-title">Nama Minuman</h3>
-        </div>
-        <button type="button" class="close-modal" id="btn-close-modal" aria-label="Tutup">&times;</button>
-      </div>
-
-      <form id="custom-drink-form">
-        <!-- Visual Live Cup Preview -->
-        <div class="cup-preview-stage">
-          <div id="visual-cup" class="cup-graphic">ICED<br>REG</div>
-          <div style="font-size: 0.85rem;">
-            <strong id="cup-preview-label" style="color: var(--text-main); display: block;">Iced &bull; Regular &bull; Fresh Milk</strong>
-            <span id="cup-preview-sugar" style="color: var(--text-muted);">Normal Sugar (100%)</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>1. Penyajian (Temperature)</label>
-          <div class="option-grid">
-            <label class="option-radio"><input type="radio" name="temp" value="Iced" checked> Iced (Dingin)</label>
-            <label class="option-radio"><input type="radio" name="temp" value="Hot"> Hot (Panas)</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>2. Ukuran Cup (Size)</label>
-          <div class="option-grid">
-            <label class="option-radio"><input type="radio" name="size" value="Regular" data-extra="0" checked> Regular (+Rp0)</label>
-            <label class="option-radio"><input type="radio" name="size" value="Large" data-extra="5000"> Large (+Rp5.000)</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>3. Pilihan Susu (Milk Option)</label>
-          <div class="option-grid">
-            <label class="option-radio"><input type="radio" name="milk" value="Fresh Milk" data-extra="0" checked> Fresh Milk (+Rp0)</label>
-            <label class="option-radio"><input type="radio" name="milk" value="Oat Milk" data-extra="6000"> Oat Milk (+Rp6.000)</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="sugar-level">4. Level Gula</label>
-          <select id="sugar-level">
-            <option value="Normal Sugar">Normal Sugar (100%)</option>
-            <option value="Less Sugar">Less Sugar (50%)</option>
-            <option value="No Sugar">No Sugar (0%)</option>
-          </select>
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-soft);">
+    <!-- Menu Favorit Pengunjung (Di-render otomatis dari data.js) -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; text-align: left;">
           <div>
-            <small style="color: var(--text-muted); display: block;">Harga Racikan:</small>
-            <strong id="modal-live-price" style="font-size: 1.2rem;">Rp0</strong>
+            <h2>Menu Favorit Lounge</h2>
+            <p>Pilihan terlaris yang paling sering dipesan oleh pengunjung Chel's Coffee Lab.</p>
           </div>
-          <button type="submit" class="btn-primary">Tambah ke Keranjang</button>
+          <a href="menu.html" class="btn-outline btn-sm">Lihat Semua 15 Menu &rarr;</a>
         </div>
-      </form>
-    </div>
-  </div>
+
+        <div id="popular-menu-grid" class="menu-grid">
+          <!-- Di-render otomatis via JavaScript dari menuItems (popular: true) -->
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Semantic Footer (Soft Pink) -->
   <footer class="footer">
